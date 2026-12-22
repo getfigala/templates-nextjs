@@ -1,0 +1,13 @@
+# Next.js with Drizzle ORM and PostgreSQL on Figala. Every push deploys; the migrations run before the switch.
+"$schema" = "https://figala.dev/schema/figala.json"
+
+[services.web]
+primary = true
+health = "/api/health"
+predeploy = "npm run db:migrate"
+
+[services.web.env]
+DATABASE_URL = "${{db.DATABASE_URL}}"
+
+[databases.db]
+engine = "postgres"
